@@ -1,0 +1,157 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // =====================================
+    // 헬퍼 함수
+    // =====================================
+    
+    // 사용자 인증 여부
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // 해당 문서의 소유자인지 확인
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+    
+    // 관리자인지 확인 (users 컬렉션의 role 필드 확인)
+    function isAdmin() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // =====================================
+    // users 컬렉션
+    // =====================================
+    match /users/{uid} {
+      // 읽기: 본인 또는 관리자
+      allow read: if isOwner(uid) || isAdmin();
+      
+      // 생성: 본인만 (회원가입 시)
+      // role은 "student"로 고정 (관리자는 환경변수로 관리)
+      allow create: if isOwner(uid) && 
+                       request.resource.data.uid == uid &&
+                       request.resource.data.email is string &&
+                       request.resource.data.name is string &&
+                       request.resource.data.role == 'student' &&
+                       request.resource.data.createdAt is timestamp;
+      
+      // 수정: 본인만 (이름 변경 등)
+      allow update: if isOwner(uid);
+      
+      // 삭제: 불가 (보안상 직접 삭제 방지)
+      allow delete: if false;
+      
+      // =====================================
+      // ai900Progress 서브컬렉션
+      // =====================================
+      match /ai900Progress/{lectureId} {
+        // 읽기: 본인 또는 관리자
+        allow read: if isOwner(uid) || isAdmin();
+        
+        // 생성: 본인만 + 유효성 검사
+        allow create: if isOwner(uid) &&
+                         request.resource.data.title is string &&
+                         request.resource.data.title.size() >= 1 &&
+                         request.resource.data.studyDate is timestamp &&
+                         request.resource.data.completed is bool &&
+                         request.resource.data.createdAt is timestamp &&
+                         request.resource.data.updatedAt is timestamp;
+        
+        // 수정: 본인만
+        allow update: if isOwner(uid) &&
+                         request.resource.data.updatedAt is timestamp;
+        
+        // 삭제: 본인만
+        allow delete: if isOwner(uid);
+      }
+      
+      // =====================================
+      // projects 서브컬렉션
+      // =====================================
+      match /projects/{projectId} {
+        // 읽기: 본인 또는 관리자
+        allow read: if isOwner(uid) || isAdmin();
+        
+        // 생성: 본인 또는 관리자 + 유효성 검사
+        allow create: if (isOwner(uid) || isAdmin()) &&
+                         request.resource.data.weekNumber is int &&
+                         request.resource.data.weekNumber >= 1 &&
+                         request.resource.data.title is string &&
+                         request.resource.data.title.size() >= 1 &&
+                         request.resource.data.title.size() <= 100 &&
+                         request.resource.data.description is string &&
+                         request.resource.data.description.size() >= 10 &&
+                         request.resource.data.createdAt is timestamp &&
+                         request.resource.data.updatedAt is timestamp;
+        
+        // 수정: 본인 또는 관리자
+        allow update: if (isOwner(uid) || isAdmin()) &&
+                         request.resource.data.updatedAt is timestamp;
+        
+        // 삭제: 본인 또는 관리자
+        allow delete: if isOwner(uid) || isAdmin();
+      }
+      
+      // =====================================
+      // inflearnLogs 서브컬렉션
+      // =====================================
+      match /inflearnLogs/{logId} {
+        // 읽기: 본인 또는 관리자
+        allow read: if isOwner(uid) || isAdmin();
+        
+        // 생성: 본인만 + 유효성 검사
+        allow create: if isOwner(uid) &&
+                         request.resource.data.courseTitle is string &&
+                         request.resource.data.courseTitle.size() >= 1 &&
+                         request.resource.data.courseTitle.size() <= 100 &&
+                         request.resource.data.content is string &&
+                         request.resource.data.content.size() >= 10 &&
+                         request.resource.data.studyDate is timestamp &&
+                         request.resource.data.createdAt is timestamp &&
+                         request.resource.data.updatedAt is timestamp;
+        
+        // 수정: 본인만
+        allow update: if isOwner(uid) &&
+                         request.resource.data.updatedAt is timestamp;
+        
+        // 삭제: 본인만
+        allow delete: if isOwner(uid);
+      }
+      
+      // =====================================
+      // codeupSubmissions 서브컬렉션
+      // =====================================
+      match /codeupSubmissions/{submissionId} {
+        // 읽기: 본인 또는 관리자
+        allow read: if isOwner(uid) || isAdmin();
+        
+        // 생성: 본인만 + 유효성 검사
+        allow create: if isOwner(uid) &&
+                         request.resource.data.problemNumber is int &&
+                         request.resource.data.problemNumber >= 1 &&
+                         request.resource.data.problemNumber <= 100 &&
+                         request.resource.data.title is string &&
+                         request.resource.data.code is string &&
+                         request.resource.data.createdAt is timestamp &&
+                         request.resource.data.updatedAt is timestamp;
+        
+        // 수정: 본인만
+        allow update: if isOwner(uid) &&
+                         request.resource.data.updatedAt is timestamp;
+        
+        // 삭제: 본인만
+        allow delete: if isOwner(uid);
+      }
+    }
+    
+    // 다른 모든 접근 차단
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
