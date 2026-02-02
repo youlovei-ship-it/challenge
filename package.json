@@ -1,6 +1,7 @@
 {
-  "name": "student-challenge-platform",
+  "name": "jbaihs-vacation-challenge",
   "version": "0.1.0",
+  "description": "전북인공지능고등학교 방학중 학습 챌린지 플랫폼",
   "private": true,
   "scripts": {
     "dev": "next dev",

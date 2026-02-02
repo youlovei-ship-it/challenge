@@ -56,7 +56,8 @@ export function Navbar() {
           {/* 로고 */}
           <Link href={isStudent ? '/dashboard' : '/admin'} className="flex items-center gap-2">
             <span className="text-2xl">📚</span>
-            <span className="text-xl font-bold text-primary">학습 챌린지</span>
+            <span className="text-xl font-bold text-primary hidden lg:inline">전북인공지능고등학교 방학중 학습 챌린지</span>
+            <span className="text-xl font-bold text-primary lg:hidden">방학 챌린지</span>
             {isAdmin && <span className="text-sm text-gray-500">[관리자]</span>}
           </Link>
 

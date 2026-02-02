@@ -80,8 +80,9 @@ export default function HomePage() {
             <div className="flex items-center gap-3">
               <span className="text-4xl">📚</span>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">학습 챌린지 플랫폼</h1>
-                <p className="text-sm text-gray-600">학생 진행 상황 대시보드</p>
+                <h1 className="text-xl md:text-2xl font-bold text-gray-900">전북인공지능고등학교</h1>
+                <p className="text-base md:text-lg font-semibold text-primary">방학중 학습 챌린지</p>
+                <p className="text-xs md:text-sm text-gray-600">학생 진행 상황 대시보드</p>
               </div>
             </div>
             <div className="flex gap-2">

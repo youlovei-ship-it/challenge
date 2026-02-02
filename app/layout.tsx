@@ -6,8 +6,8 @@ import { AuthProvider } from '@/contexts/AuthContext';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: '학생 챌린지 학습관리 플랫폼',
-  description: '학생들의 학습 진행상황을 관리하는 챌린지 플랫폼',
+  title: '전북인공지능고등학교 방학중 학습 챌린지 플랫폼',
+  description: '전북인공지능고등학교 학생들의 방학 학습 진행상황을 관리하는 챌린지 플랫폼',
 };
 
 export default function RootLayout({

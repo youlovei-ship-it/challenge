@@ -47,7 +47,8 @@ export default function LoginPage() {
       <Card className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="text-5xl mb-3">📚</div>
-          <h1 className="text-3xl font-bold text-gray-900">학습 챌린지 플랫폼</h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900">전북인공지능고등학교</h1>
+          <h2 className="text-xl md:text-2xl font-semibold text-primary mt-1">방학중 학습 챌린지 플랫폼</h2>
           <p className="text-gray-600 mt-2">로그인하여 학습을 시작하세요</p>
         </div>
 

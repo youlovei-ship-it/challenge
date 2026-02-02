@@ -64,7 +64,8 @@ export default function SignupPage() {
       <Card className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="text-5xl mb-3">📚</div>
-          <h1 className="text-3xl font-bold text-gray-900">회원가입</h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900">회원가입</h1>
+          <p className="text-primary font-semibold mt-1">전북인공지능고등학교 방학 챌린지</p>
           <p className="text-gray-600 mt-2">새로운 계정을 만들어보세요</p>
         </div>
 
